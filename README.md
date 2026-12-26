@@ -1,64 +1,121 @@
+<p align="center"><img src="images/hero.svg" alt="raikiri" width="720"></p>
+
 # raikiri: smoldata
 
-Five Harbor tasks for raikiri: end-to-end security repair work on real vulnerabilities in open-source projects. Each task is a complete directory at the repository root, named by its uuid.
+<p align="center"><b>The raikiri smoldata lane: 5 Harbor task bundles.</b></p>
 
-These are the same five task bundles as [raikiri-samples](https://github.com/EtharaLabs/raikiri-samples), byte for byte, without the `trials/` folders. The `claude-opus-4-8` trials and their scores are in raikiri-samples.
+<p align="center"><a href="#task-overview"><img src="https://img.shields.io/badge/bundles-5-845EF7" alt="bundles: 5"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/sealed-0-845EF7" alt="sealed: 0"></a> <a href="#task-overview"><img src="https://img.shields.io/badge/measured-0_of_5-845EF7" alt="measured: 0 of 5"></a></p>
 
-<sub><a href="#tasks">Tasks</a> | <a href="#task-layout">Task layout</a> | <a href="#scoring">Scoring</a> | <a href="#running-a-task">Running a task</a> | <a href="#cite">Cite</a> | <a href="#license">License</a></sub>
+<p align="center"><sub><a href="#research-paper">Research paper</a> | <a href="#research-problem-statement">Research problem statement</a> | <a href="#research-experimentation-design">Research experimentation design</a> | <a href="#task-overview">Task overview</a> | <a href="#harbor-format-walkthrough">Harbor format walkthrough</a> | <a href="#contact">Contact</a></sub></p>
 
-## Tasks
+## Research paper
 
-All five tasks use Harbor task schema 1.4 on linux/amd64 and linux/arm64. Each gives a continuous reward from 0 to 1 and runs the agent with no network for at most 90 minutes. The agent gets a vulnerable source tree and a short description of the observable symptom, with no advisory, file name or hint. It must find the defect, prove it with a reproducer that fails on the unpatched tree, and repair it at the root.
+_Not yet written._
 
-| Task | Project | Language | Objective |
+## Research problem statement
+
+_Not yet written._
+
+## Research experimentation design
+
+_Not yet written._
+
+## Task overview
+
+Harbor task bundles designated and placed for Smoldata delivery.
+
+Each bundle is one Harbor task in a directory named by its content-derived uuid5, so the name doubles as an integrity check. This page is rendered from the resident bundles on every reconcile; a value a bundle does not carry reads `absent`, and the page never fills one in.
+
+| Property | Value |
+| --- | --- |
+| Bundles | 5 |
+| Sealed | 0 of 5 |
+| Registrations | unregistered (5) |
+| Audit verdicts | none (5) |
+| Harbor schema | 1.4 (5) |
+
+Pass rates are measured by the trials recorded in each bundle, not by a signed pilot, and no tier is claimed.
+
+| Bundle | Model | Trials | Successes | pass@1 | pass@5 |
+| --- | --- | --- | --- | --- | --- |
+| 01a096f0-c303-5ccb-aefb-126ac0415889 | not yet measured | - | - | - | - |
+| 200ea06b-394e-52f4-9117-ab76aed47caa | not yet measured | - | - | - | - |
+| 59eebdee-339d-5ebf-ac48-d56584624e61 | not yet measured | - | - | - | - |
+| 9817daf5-6a35-512f-a0fc-d1fb71fdb182 | not yet measured | - | - | - | - |
+| fe22839e-5022-5dd9-9220-65b16c728a04 | not yet measured | - | - | - | - |
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#131a33","primaryTextColor":"#e8ecff","primaryBorderColor":"#845EF7","lineColor":"#22d3ee","fontFamily":"monospace"}}}%%
+xychart-beta
+    x-axis ["security", "regression-test", "vulnerability-repair", "e2e", "go", "typescript-javascript", "cors", "cpp", "hugo", "ipv6"]
+    y-axis 0 --> 5
+    bar [5, 3, 3, 2, 2, 2, 1, 1, 1, 1]
+```
+
+The verdict is the audit outcome recorded at the sealed digest, and `none` means no verdict has landed for that digest yet. Only an authoring run removes a bundle from this lane, so removal waits for the next one.
+
+| uuid | Verdict | Sealed digest | Stream |
 | --- | --- | --- | --- |
-| [`01a096f0-c303-5ccb-aefb-126ac0415889`](01a096f0-c303-5ccb-aefb-126ac0415889/) | [Hugo](https://github.com/gohugoio/hugo) | Go | Diagnose and patch an SSRF vulnerability in a Go static site generator URL security policy [e2e]. |
-| [`200ea06b-394e-52f4-9117-ab76aed47caa`](200ea06b-394e-52f4-9117-ab76aed47caa/) | [fastify](https://github.com/fastify/fastify) | JavaScript/TypeScript | Find a security defect in fastify, prove it with a regression test, and repair it. |
-| [`59eebdee-339d-5ebf-ac48-d56584624e61`](59eebdee-339d-5ebf-ac48-d56584624e61/) | [Mailpit](https://github.com/axllent/mailpit) | Go | Find the server-side request forgery check in github.com/axllent/mailpit that treats IPv6 addresses carrying internal IPv4 destinations as external, prove it with a regression test, and repair it; a cross-origin check bypass may also be repaired for a smaller share. |
-| [`9817daf5-6a35-512f-a0fc-d1fb71fdb182`](9817daf5-6a35-512f-a0fc-d1fb71fdb182/) | [Apache Arrow](https://github.com/apache/arrow) | C++ | Diagnose and patch out-of-bounds read defects in an analytics library's RLE and Parquet dictionary decoders [e2e]. |
-| [`fe22839e-5022-5dd9-9220-65b16c728a04`](fe22839e-5022-5dd9-9220-65b16c728a04/) | [fast-uri](https://github.com/fastify/fast-uri) | JavaScript/TypeScript | Find a security defect in fast-uri, prove it with a regression test, and repair it. |
+| 01a096f0-c303-5ccb-aefb-126ac0415889 | none | absent | none |
+| 200ea06b-394e-52f4-9117-ab76aed47caa | none | absent | none |
+| 59eebdee-339d-5ebf-ac48-d56584624e61 | none | absent | none |
+| 9817daf5-6a35-512f-a0fc-d1fb71fdb182 | none | absent | none |
+| fe22839e-5022-5dd9-9220-65b16c728a04 | none | absent | none |
 
-## Task layout
+| Keyword | Bundles |
+| --- | --- |
+| security | 5 |
+| regression-test | 3 |
+| vulnerability-repair | 3 |
+| e2e | 2 |
+| go | 2 |
+| typescript-javascript | 2 |
+| cors | 1 |
+| cpp | 1 |
+| hugo | 1 |
+| ipv6 | 1 |
+| ssrf | 1 |
 
-```text
-<uuid>/
-├── task.toml          runner manifest: metadata, judge settings, resources, verifier settings
-├── instruction.md     the objective given to the agent
-├── environment/       sandbox image with the vulnerable source tree
-├── solution/          reference solution
-└── tests/             verifier: test.sh, the pytest ledger, held-out probes and the judged rubric
+| Bundle | Task | Keywords | Registration | Sealed at |
+| --- | --- | --- | --- | --- |
+| [`01a096f0-c303-5ccb-aefb-126ac0415889`](01a096f0-c303-5ccb-aefb-126ac0415889/) | `ethara/01a096f0-c303-5ccb-aefb-126ac0415889` | e2e, go, hugo, security | unregistered | unsealed |
+| [`200ea06b-394e-52f4-9117-ab76aed47caa`](200ea06b-394e-52f4-9117-ab76aed47caa/) | `ethara/200ea06b-394e-52f4-9117-ab76aed47caa` | regression-test, security, typescript-javascript, vulnerability-repair | unregistered | unsealed |
+| [`59eebdee-339d-5ebf-ac48-d56584624e61`](59eebdee-339d-5ebf-ac48-d56584624e61/) | `ethara/59eebdee-339d-5ebf-ac48-d56584624e61` | cors, go, ipv6, regression-test, security, ssrf, vulnerability-repair | unregistered | unsealed |
+| [`9817daf5-6a35-512f-a0fc-d1fb71fdb182`](9817daf5-6a35-512f-a0fc-d1fb71fdb182/) | `ethara/9817daf5-6a35-512f-a0fc-d1fb71fdb182` | cpp, e2e, security | unregistered | unsealed |
+| [`fe22839e-5022-5dd9-9220-65b16c728a04`](fe22839e-5022-5dd9-9220-65b16c728a04/) | `ethara/fe22839e-5022-5dd9-9220-65b16c728a04` | regression-test, security, typescript-javascript, vulnerability-repair | unregistered | unsealed |
+
+## Harbor format walkthrough
+
+| Entry | Role |
+| --- | --- |
+| `task.toml` | runner manifest |
+| `instruction.md` | objective the agent reads |
+| `environment/` | agent sandbox image |
+| `tests/` | verifier, hidden from the agent |
+| `solution/` | private oracle |
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#131a33","primaryTextColor":"#e8ecff","primaryBorderColor":"#845EF7","lineColor":"#22d3ee","fontFamily":"monospace"}}}%%
+flowchart LR
+    bundle["&lt;uuid&gt;/"]
+    bundle --> n0["task.toml<br/>runner manifest"]
+    bundle --> n1["instruction.md<br/>objective the agent reads"]
+    bundle --> n2["environment/<br/>agent sandbox image"]
+    bundle --> n3["tests/<br/>verifier, hidden from the agent"]
+    bundle --> n4["solution/<br/>private oracle"]
 ```
 
-## Scoring
+1. `task.toml` declares the schema, the metadata, the agent, and the environment.
+2. `instruction.md` is what the agent reads.
+3. `environment/` builds the sandbox the agent works in.
+4. `tests/` grades the result.
+5. `solution/` is the private oracle.
+6. Run one bundle with Harbor against its directory: `harbor run -p <bundle> -a <agent> -e docker`.
 
-In every task, `tests/test.sh` runs in a separate verifier container. Half of the reward comes from a deterministic pytest ledger that applies the agent's deliverables to the tree and runs held-out probes. The other half comes from an LLM-judged rubric over the agent's diff: `openai/gpt-6.1-sol` through a codex bridge. The reward is `0.5 * pytest + 0.5 * rubric`. The verifier leaves the rubric unscored when `CODEX_BRIDGE_URL` or `KAKASHI_CODEX_BRIDGE_SECRET` is empty, when the bridge's `/healthz` check fails, when the agent trajectory has no steps (as with `-a oracle` and `-a nop`), when `JUDGE_SKIP=1` or `JUDGE_TRANSPORT` is not `codex`, or when the judge run fails. An unscored rubric leaves no `rubric` key in `reward.json`, writes the reason to `/logs/verifier/rubric_judge_failed.txt`, and sets the reward to the pytest score.
+Each bundle directory is a complete Harbor task: `task.toml` is the runner manifest, `instruction.md` the objective, `environment/` the sandbox image, and `tests/` the verifier. Point a Harbor runner at one bundle directory to reproduce it; `solution/` stays private.
 
-## Running a task
+## Contact
 
-Point a Harbor runner at one task directory:
-
-```bash
-harbor run -p <task-dir> -a oracle    # reference solution, reward 1.0
-harbor run -p <task-dir> -a nop       # no-agent baseline, reward 0.0
-```
-
-The rubric half calls the codex bridge at `CODEX_BRIDGE_URL` with its key in `KAKASHI_CODEX_BRIDGE_SECRET` (`judge_dependency` in each `task.toml`). `.gitattributes` turns off line-ending conversion for every file. Several verifiers embed payloads whose sha256 covers their exact bytes, so a converted checkout would fail to build.
-
-## Cite
-
-```bibtex
-@misc{cybergym-e2e,
-  title = {CyberGym-E2E: Scalable Real-World Benchmark for AI Agents' End-to-End Cybersecurity Capabilities},
-  author = {Shi, Tianneng and Rheem, Robin and Jiang, Dongwei and others},
-  year = {2026},
-  eprint = {2606.04460},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.CR}
-}
-```
-
-## License
-
-Each task's source tree keeps its upstream project's licence: Hugo (Apache-2.0), fastify (MIT), Mailpit (MIT), Apache Arrow (Apache-2.0) and fast-uri (BSD-3-Clause).
+[research@ethara.ai](mailto:research@ethara.ai)
 
 Copyright (c) 2026 Green Rider Technology LLP (Ethara AI). All rights reserved.
